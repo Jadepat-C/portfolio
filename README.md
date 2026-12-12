@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site built with React, React Router, Tailwind CSS and Sass modules, bundled with [Vite](https://vite.dev).
+Personal portfolio site built with React 19, React Router 7 and Tailwind CSS 4, bundled with [Vite](https://vite.dev).
 
 ## Requirements
 
