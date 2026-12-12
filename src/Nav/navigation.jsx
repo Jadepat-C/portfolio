@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import styles from './Navigation.module.scss';
 import Logo from '../Drawable/my-logo.svg?react';
 import { BarsIcon } from '../Icons';
 
@@ -19,12 +18,12 @@ function Navigation() {
     <div className="sticky top-0 z-[1020] h-full">
       <nav className="flex flex-wrap items-center justify-between px-3 py-2 md:flex-nowrap">
         <NavLink to="/" onClick={closeMenu} className="mr-4 py-[5px] text-xl/[1.5]" aria-label="Home">
-          <Logo className={`${styles.logo} inline`} />
+          <Logo className='inline w-20 text-white transition-all duration-300 ease-in-out hover:stroke-white hover:stroke-3' />
         </NavLink>
 
         <button
           type="button"
-          className={`${styles.toggle} rounded-md px-3 py-1 text-xl leading-none md:hidden`}
+          className='rounded-md border border-transparent px-3 py-1 text-xl leading-none md:hidden'
           aria-controls="responsive-navbar-nav"
           aria-expanded={menuOpen}
           aria-label="Toggle navigation"
@@ -37,16 +36,22 @@ function Navigation() {
           id="responsive-navbar-nav"
           className={`${menuOpen ? 'block' : 'hidden'} basis-full md:flex md:basis-auto md:justify-end`}
         >
-          <div className={`${styles.nav} flex flex-col md:flex-row`}>
+          <div className='flex flex-col md:flex-row'>
             {routes.map((route) => (
               <NavLink
                 key={route.path}
                 to={route.path}
                 onClick={closeMenu}
-                className="mx-2 block py-2 text-base md:px-2"
+                className={({ isActive }) =>
+                  `mx-2 block py-2 font-mono text-base md:px-2 ${isActive ? 'font-bold' : ''}`
+                }
               >
-                <span>{'> '}</span>
-                {route.text}
+                {({ isActive }) => (
+                  <>
+                    {isActive && <span aria-hidden='true'>{'> '}</span>}
+                    {route.text}
+                  </>
+                )}
               </NavLink>
             ))}
           </div>

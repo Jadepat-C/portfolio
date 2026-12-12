@@ -11,6 +11,12 @@
     'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
 
+  /* The plain "monospace" keyword, as the typewriter headings and nav links have always used */
+  --font-mono: monospace;
+
+  /* Hover colour for links */
+  --color-dim: grey;
+
   --breakpoint-sm: 36rem; /* 576px */
   --breakpoint-md: 48rem; /* 768px */
   --breakpoint-lg: 62rem; /* 992px */
@@ -94,4 +100,67 @@
   small {
     font-size: 0.875em;
   }
+
+  /* Links are white with no underline and dim when hovered. */
+  a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+  }
+  a:hover {
+    color: grey;
+  }
+}
+
+/* ---- Typewriter text: types itself out, then blinks a cursor ---- */
+
+@keyframes typing {
+  from { width: 0; }
+  1%   { opacity: 1; }
+  to   { width: 100%; opacity: 1; }
+}
+
+@keyframes blink {
+  from, to, 50% { border-color: transparent; }
+  25%, 75%      { border-color: white; }
+}
+
+/* Headings on the profile and projects pages */
+@utility typewriter {
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  border-right: 0.5em solid white; /* the cursor */
+  animation: typing 0.8s steps(15) forwards, blink 2s step-end infinite;
+}
+
+/* The home page types three lines one after the other */
+@utility typewriter-title {
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  border-right: 0.5em solid white;
+  animation: typing 0.5s steps(10) forwards, blink 0.5s step-end forwards;
+}
+@utility typewriter-subtitle {
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  border-right: 0.5em solid white;
+  opacity: 0;
+  animation: typing 1s steps(30) forwards, blink 1s step-end forwards;
+  animation-delay: 0.5s;
+}
+@utility typewriter-prompt {
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  border-right: 0.5em solid white;
+  opacity: 0;
+  animation: typing 0.3s steps(10) forwards, blink 2s step-end infinite;
+  animation-delay: 1.5s;
 }

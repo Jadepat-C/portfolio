@@ -1,4 +1,3 @@
-import styles from './Profile.module.scss';
 import educationData from '../Data/Education.json';
 import experienceData from '../Data/Experience.json';
 import linkUrl from '../Data/Link.json';
@@ -11,12 +10,12 @@ const cardClass = 'm-4 rounded-md border border-[#d2d2d2]';
 
 function Profile() {
     return (
-        <div className={styles.profile}>
+        <div>
             {/* Phones: one column. md (768px) and up: sticky sidebar on the left, content on the right. */}
             <div className='page-container md:flex md:justify-between'>
                 <div
                     id='spynav'
-                    className={`${styles.start_25} inline-block md:sticky md:top-1/2 md:block md:h-full md:-translate-x-1/2 md:-translate-y-1/2`}
+                    className='inline-block md:sticky md:top-1/2 md:left-1/4 md:block md:h-full md:-translate-x-1/2 md:-translate-y-1/2'
                 >
                     {info}
                     <SectionLinks />
@@ -45,18 +44,21 @@ function SectionLinks() {
     const current = useScrollSpy(sectionIds);
     return (
         <nav className='hidden py-2 md:block'>
-            <ul className={`${styles.scrollspy} mt-2 flex flex-col pl-8`}>
-                {sections.map(({ id, label }) => (
-                    <li key={id} className={id === current ? styles.active_scrollspy : undefined}>
-                        <a
-                            className={`${styles.scroll_list} block px-4 py-2 text-[1.2rem]!`}
-                            href={`#${id}`}
-                            aria-current={id === current ? 'location' : undefined}
-                        >
-                            <span>{'> '}</span>{label}
-                        </a>
-                    </li>
-                ))}
+            <ul className='mt-2 flex flex-col pl-8'>
+                {sections.map(({ id, label }) => {
+                    const active = id === current;
+                    return (
+                        <li key={id} className='list-none'>
+                            <a
+                                className={`block px-4 py-2 font-mono text-[1.2rem] ${active ? 'font-bold' : ''}`}
+                                href={`#${id}`}
+                                aria-current={active ? 'location' : undefined}
+                            >
+                                <span className={active ? 'mr-[0.5em] transition-all duration-100 ease-in-out' : undefined}>{'> '}</span>{label}
+                            </a>
+                        </li>
+                    );
+                })}
             </ul>
         </nav>
     );
@@ -65,7 +67,7 @@ function SectionLinks() {
 const info = (
     <div>
         <div>
-            <h1 className={styles.typewriter}>{'>'} Jadepat Chernsonthi</h1>
+            <h1 className='typewriter'>{'>'} Jadepat Chernsonthi</h1>
         </div>
         <div className='md:ml-12'>
             {linkUrl.map((link, index) => {
@@ -90,7 +92,7 @@ const info = (
 const skills = (
     <section id='skills'>
         <div className='my-12'>
-            <h2 className={`${styles.monospace} ${styles.typewriter}`}><span>{'> '}</span>Skills</h2>
+            <h2 className='typewriter max-w-min font-mono'><span>{'> '}</span>Skills</h2>
             {skillData.map((item, index) => (
                 <div className={cardClass} key={index}>
                     <div className='p-4'>
@@ -109,7 +111,7 @@ const skills = (
 
 const education = (
     <section id='education' className='my-12'>
-        <h2 className={`${styles.monospace} ${styles.typewriter}`}><span>{'> '}</span>Education</h2>
+        <h2 className='typewriter max-w-min font-mono'><span>{'> '}</span>Education</h2>
         {educationData.map((item, index) => (
             <div className={cardClass} key={index}>
                 <div className='flex flex-col p-4 md:flex-row'>
@@ -127,7 +129,7 @@ const education = (
 
 const experience = (
     <section id='experience' className='my-12'>
-        <h2 className={`${styles.monospace} ${styles.typewriter}`}><span>{'> '}</span>Experience</h2>
+        <h2 className='typewriter max-w-min font-mono'><span>{'> '}</span>Experience</h2>
         {experienceData.map((item, index) => (
             <div className={cardClass} key={index}>
                 <div className='flex flex-col p-4 md:flex-row'>
