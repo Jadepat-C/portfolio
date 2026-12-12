@@ -4,6 +4,7 @@ import experienceData from '../Data/Experience.json';
 import linkUrl from '../Data/Link.json';
 import skillData from '../Data/Skill.json';
 import useScrollSpy from './useScrollSpy';
+import { brandIcons } from '../Icons';
 
 // Shared look for every card on this page: thin light border, rounded corners.
 const cardClass = 'm-4 rounded-md border border-[#d2d2d2]';
@@ -67,16 +68,21 @@ const info = (
             <h1 className={styles.typewriter}>{'>'} Jadepat Chernsonthi</h1>
         </div>
         <div className='md:ml-12'>
-            {linkUrl.map((link, index) => (
-                <a
-                    key={index}
-                    href={link.url}
-                    aria-label={link.name}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className={`fa fa-${link.name.toLowerCase()} mr-6`}
-                />
-            ))}
+            {linkUrl.map((link, index) => {
+                const Icon = brandIcons[link.name.toLowerCase()];
+                return (
+                    <a
+                        key={index}
+                        href={link.url}
+                        aria-label={link.name}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='mr-6 inline-block text-[2rem]'
+                    >
+                        {Icon && <Icon />}
+                    </a>
+                );
+            })}
         </div>
     </div>
 );

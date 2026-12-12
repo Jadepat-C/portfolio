@@ -1,5 +1,6 @@
 import styles from './Projects.module.scss';
 import projectData from '../Data/Projects.json';
+import { ExternalLinkIcon } from '../Icons';
 
 // Outlined "pill" for each technology a project was built with.
 const tagClass = `${styles.tag} mr-2 my-2 inline-block select-none rounded-md border border-[#f8f9fa] px-3 py-1.5 text-center align-middle text-[#f8f9fa] transition-colors duration-150 hover:bg-[#f8f9fa]`;
@@ -61,7 +62,7 @@ const projectTable = (
                     <td className={cellClass}>
                         <a href={item.link} target='_blank' rel='noopener noreferrer'>
                             {extractDomain(item.link)}
-                            <i className={`${styles.fa} fa fa-external-link ml-2`}></i>
+                            <ExternalLinkIcon className='ml-2 text-base' />
                         </a>
                     </td>
                 </tr>
@@ -78,7 +79,7 @@ const projectMobile = (
                     <div className='p-4'>
                         <div className='flex justify-between'>
                             <h5>{item.title}</h5>
-                            <i className={`${styles.fa} fa fa-external-link ml-2`}></i>
+                            <ExternalLinkIcon className='ml-2 text-base' />
                         </div>
                         <p>{item.type}, {item.year}</p>
                         {item.tag.map((tagItem, tagIndex) => (

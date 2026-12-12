@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from './Navigation.module.scss';
 import Logo from '../Drawable/my-logo.svg?react';
+import { BarsIcon } from '../Icons';
 
 const routes = [
   { path: '/', text: 'Home' },
@@ -29,7 +30,7 @@ function Navigation() {
           aria-label="Toggle navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <span className={`${styles.hamburger} fa fa-bars`}></span>
+          <BarsIcon className='text-[1.5rem]' />
         </button>
 
         <div

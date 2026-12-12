@@ -95,11 +95,3 @@
     font-size: 0.875em;
   }
 }
-
-/* Font Awesome icons (bundled from the font-awesome package in main.jsx) */
-.fa {
-  font-size: 2rem !important;
-  text-decoration: none;
-  background-color: #333333;
-  color: white;
-}
