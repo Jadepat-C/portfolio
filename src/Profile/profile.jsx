@@ -3,11 +3,7 @@ import educationData from '../Data/Education.json';
 import experienceData from '../Data/Experience.json';
 import linkUrl from '../Data/Link.json';
 import skillData from '../Data/Skill.json';
-import ScrollSpyModule from 'react-scrollspy';
-
-// react-scrollspy is an old CommonJS package. Vite's production build hands us
-// the whole module object, so unwrap `.default` when it is there.
-const ScrollSpy = ScrollSpyModule.default ?? ScrollSpyModule;
+import useScrollSpy from './useScrollSpy';
 
 // Shared look for every card on this page: thin light border, rounded corners.
 const cardClass = 'm-4 rounded-md border border-[#d2d2d2]';
@@ -22,7 +18,7 @@ function Profile() {
                     className={`${styles.start_25} inline-block md:sticky md:top-1/2 md:block md:h-full md:-translate-x-1/2 md:-translate-y-1/2`}
                 >
                     {info}
-                    {scrollspy}
+                    <SectionLinks />
                 </div>
                 <div className='md:w-1/2'>
                     {education}
@@ -37,25 +33,33 @@ function Profile() {
 export default Profile;
 
 // "Jump to section" links; only shown on md screens and up.
-const scrollspy = (
-    <nav className='hidden py-2 md:block'>
-        <ScrollSpy
-            items={['education', 'skills', 'experience']}
-            currentClassName={styles.active_scrollspy}
-            className={`${styles.scrollspy} mt-2 flex flex-col pl-8`}
-        >
-            <li>
-                <a className={`${styles.scroll_list} block px-4 py-2 text-[1.2rem]!`} href='#education'><span>{'> '}</span>Education</a>
-            </li>
-            <li>
-                <a className={`${styles.scroll_list} block px-4 py-2 text-[1.2rem]!`} href='#skills'><span>{'> '}</span>Skills</a>
-            </li>
-            <li>
-                <a className={`${styles.scroll_list} block px-4 py-2 text-[1.2rem]!`} href='#experience'><span>{'> '}</span>Experience</a>
-            </li>
-        </ScrollSpy>
-    </nav>
-);
+const sections = [
+    { id: 'education', label: 'Education' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+];
+const sectionIds = sections.map((section) => section.id);
+
+function SectionLinks() {
+    const current = useScrollSpy(sectionIds);
+    return (
+        <nav className='hidden py-2 md:block'>
+            <ul className={`${styles.scrollspy} mt-2 flex flex-col pl-8`}>
+                {sections.map(({ id, label }) => (
+                    <li key={id} className={id === current ? styles.active_scrollspy : undefined}>
+                        <a
+                            className={`${styles.scroll_list} block px-4 py-2 text-[1.2rem]!`}
+                            href={`#${id}`}
+                            aria-current={id === current ? 'location' : undefined}
+                        >
+                            <span>{'> '}</span>{label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    );
+}
 
 const info = (
     <div>
