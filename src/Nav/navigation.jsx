@@ -43,7 +43,7 @@ function Navigation() {
                 to={route.path}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `mx-2 block py-2 font-mono text-base md:px-2 ${isActive ? 'font-bold' : ''}`
+                  `mx-2 block py-2 font-mono text-base md:px-2 ${isActive ? 'font-bold hover:text-white' : ''}`
                 }
               >
                 {({ isActive }) => (
